@@ -1,0 +1,21 @@
+version: '3.9'
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: fleettrack-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: fleettrack
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 2025
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    container_name: fleettrack-redis
+    restart: always
+    ports:
+      - "6379:6379"
